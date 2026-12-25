@@ -5,11 +5,13 @@ import com.gattik.project.dto.EventResponse;
 import com.gattik.project.service.EventService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springdoc.core.annotations.ParameterObject;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -18,8 +20,8 @@ import java.util.UUID;
 public class EventController {
     private final EventService eventService;
     @GetMapping
-    public ResponseEntity<List<EventResponse>> getAllEvents(){
-        return ResponseEntity.ok(eventService.findAll());
+    public ResponseEntity<Page<EventResponse>> getAllEvents(@ParameterObject @PageableDefault(size = 20) Pageable pageable) {
+        return ResponseEntity.ok(eventService.findAll(pageable));
     }
     @GetMapping("/{id}")
     public ResponseEntity<EventResponse> getEventById(@PathVariable UUID id){

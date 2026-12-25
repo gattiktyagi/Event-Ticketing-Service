@@ -5,6 +5,7 @@ import com.gattik.project.dto.UserResponse;
 import com.gattik.project.service.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -20,7 +21,7 @@ public class UserController {
     private final UserService userService;
 
     @GetMapping
-    public ResponseEntity<Page<UserResponse>> getUsers(@PageableDefault(size=20) Pageable pageable) {
+    public ResponseEntity<Page<UserResponse>> getUsers(@ParameterObject @PageableDefault(size=20) Pageable pageable) {
         return ResponseEntity.ok(userService.getAllUsers(pageable));
     }
     @GetMapping("/{id}")

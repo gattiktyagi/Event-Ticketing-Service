@@ -6,10 +6,11 @@ import com.gattik.project.entity.Event;
 import com.gattik.project.repository.EventRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -18,11 +19,9 @@ import java.util.UUID;
 public class EventService {
     private final EventRepository eventRepository;
 
-    public List<EventResponse> findAll() {
-        return eventRepository.findAll()
-                .stream()
-                .map(this::mapEvent)
-                .toList();
+    public Page<EventResponse> findAll(Pageable pageable) {
+        return eventRepository.findAll(pageable)
+                .map(this::mapEvent);
     }
     public EventResponse findById(UUID id) {
         Event event = eventRepository.findById(id).orElseThrow(EntityNotFoundException::new);
